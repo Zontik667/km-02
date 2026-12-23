@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>КМ02 емтихан тесті</title>
+<meta name="claude:search" content="Қазақ тіліндегі тест тренажері: КМ02 модулі бойынша 360 сұрақ (Python, алгоритмдер, SQL, PyQt5). Емтихан режимі 40 сұрақ және 60 минут, жаттығу режимі түсіндірмелермен, қателермен жұмыс. Multiple choice quiz, exam practice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one centered column; home with mode cards, then a single-question screen, then results with review */
+:root{--bg:#f5f7f9;--surface:#fff;--fg:#14202b;--muted:#5d6b78;--line:#dbe2e8;--accent:#0b6e8a;--accent-fg:#fff;--good:#1b7f4b;--good-bg:#e3f4ea;--bad:#b3261e;--bad-bg:#fbe7e5;--code-bg:#eef2f5;
+--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161c;--surface:#17212a;--fg:#e8eef3;--muted:#9aa9b6;--line:#2a3743;--accent:#4cc0df;--accent-fg:#06222b;--good:#5fd397;--good-bg:#12332380;--bad:#ff8a80;--bad-bg:#3a1b1980;--code-bg:#0d141a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161c;--surface:#17212a;--fg:#e8eef3;--muted:#9aa9b6;--line:#2a3743;--accent:#4cc0df;--accent-fg:#06222b;--good:#5fd397;--good-bg:#12332380;--bad:#ff8a80;--bad-bg:#3a1b1980;--code-bg:#0d141a;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--sans);padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:720px;margin:0 auto}
+h1,h2{text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:1.7rem}h2{font-size:1.2rem}
+p{margin:0}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:11px 18px;font-weight:600}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+.modes{display:grid;gap:12px;margin-top:22px}
+.mode{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;text-align:left;width:100%;display:flex;flex-direction:column;gap:4px}
+.mode:hover{border-color:var(--accent)}
+.mode strong{font-size:1.05rem}
+.blocks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.9rem}
+.chip:hover{border-color:var(--accent)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.qnum{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.timer{font-variant-numeric:tabular-nums;font-weight:600}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.q{font-size:1.1rem;font-weight:600;margin-bottom:12px;white-space:pre-wrap}
+pre{background:var(--code-bg);border-radius:8px;padding:12px;margin:0 0 14px;overflow-x:auto;font:.9rem/1.5 var(--mono)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;text-align:left;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-width:0}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .k{font-weight:700;color:var(--muted);flex:none}
+.opt span{min-width:0;overflow-wrap:anywhere}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.opt.ok{border-color:var(--good);background:var(--good-bg)}
+.opt.no{border-color:var(--bad);background:var(--bad-bg)}
+.exp{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--code-bg);font-size:.95rem}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.score{font-size:3rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.rev{display:grid;gap:12px;margin-top:16px}
+.tag{font-size:.8rem;font-weight:600;padding:2px 8px;border-radius:999px}
+.tag.ok{color:var(--good);background:var(--good-bg)}.tag.no{color:var(--bad);background:var(--bad-bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{margin-top:4px;font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .2s}}
+</style>
+<style>body{margin:0;font-size:16px}[hidden]{display:none!important}</style>
+</head>
+<body>
+<main id="app"><p class="muted">Жүктелуде…</p></main>
+<script>
+const $=s=>document.querySelector(s);
+const app=$('#app');
+let ALL=[],S=null;
+const ALG=[7,8,9,10,11,12,47,48,49,50,51,87,88,89,90,91,92,127,128,131,132,167,168,169,170,171,172,207,208,209,210,211,212,247,248,250,251,252,287,288,289,290,291,292,327,328,329,330,331,332];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const L='ABCDE';
+function grade(p){const t=[[95,'A','Өте жақсы'],[90,'A–','Өте жақсы'],[85,'B+','Жақсы'],[80,'B','Жақсы'],[75,'B–','Жақсы'],[70,'C+','Қанағаттанарлық'],[65,'C','Қанағаттанарлық'],[60,'C–','Қанағаттанарлық'],[55,'D+','Қанағаттанарлық'],[50,'D','Қанағаттанарлық'],[25,'F+','Қанағаттанарлықсыз'],[0,'F','Қанағаттанарлықсыз']];return t.find(x=>p>=x[0])}
+function prep(q){const idx=shuf([0,1,2,3,4]);return{...q,opts:idx.map(i=>q.options[i]),ans:idx.indexOf(q.answer)}}
+
+function home(){
+  clearInterval(S&&S.t);S=null;
+  const wrong=store.get('wrong',[]);
+  const best=store.get('best',{});
+  const vars=[1,2,3,4,5,6,7,8,9].map(i=>`<button class="chip" data-var="${i}">Нұсқа ${i}${best[i]!==undefined?` · ${best[i]}/40`:''}</button>`).join('');
+  const blocks=[1,2,3,4,5,6].map(i=>`<button class="chip" data-blk="${i}">${(i-1)*60+1}–${i*60}</button>`).join('');
+  app.innerHTML=`<h1>КМ02 емтихан тесті</h1>
+  <p class="muted" style="margin-top:6px">${ALL.length} сұрақ: Python, алгоритмдер, SQL, PyQt5. Әр сұрақта 5 жауап (A–E), біреуі дұрыс. Жауаптар әр жолы кездейсоқ ретпен араласады.</p>
+  <div class="modes">
+   <div class="card"><strong>Емтихан нұсқалары (билеттер)</strong><p class="muted" style="font-size:.9rem">Файлдағыдай 9 нұсқа, әрқайсысында 40 сұрақ, сұрақтар мен жауаптар сол ретпен. 60 минут таймер, соңында балл мен үздік нәтиже.</p><div class="blocks">${vars}</div></div>
+   <button class="mode" id="m-exam"><strong>Емтихан режимі</strong><span class="muted">40 кездейсоқ сұрақ, 60 минут, әр сұрақ 2,5 балл. Нәтиже соңында.</span></button>
+   <button class="mode" id="m-alg"><strong>Алгоритмдер модулі</strong><span class="muted">${ALG.length} сұрақ: қасиеттер, алгоритм түрлері, блок-схема, іздеу мен сұрыптау, үзінділерді орындау.</span></button>
+   <button class="mode" id="m-all"><strong>Жаттығу: барлық сұрақ</strong><span class="muted">Кездейсоқ ретпен, әр жауаптан кейін түсіндірме.</span></button>
+   <button class="mode" id="m-wrong" ${wrong.length?'':'disabled'}><strong>Қателермен жұмыс</strong><span class="muted">${wrong.length?`Қате жауап берген ${wrong.length} сұрақ`:'Әзірге қате жоқ'}</span></button>
+   <div class="card"><strong>Жаттығу: блок бойынша</strong><div class="blocks">${blocks}</div></div>
+  </div>`;
+  document.querySelectorAll('[data-var]').forEach(b=>b.onclick=()=>{const i=+b.dataset.var;start('exam',ALL.filter(q=>q.n>(i-1)*40&&q.n<=i*40),i)});
+  $('#m-exam').onclick=()=>start('exam',shuf(ALL).slice(0,40));
+  $('#m-alg').onclick=()=>start('practice',shuf(ALL.filter(q=>ALG.includes(q.n))));
+  $('#m-all').onclick=()=>start('practice',shuf(ALL));
+  $('#m-wrong').onclick=()=>start('practice',shuf(ALL.filter(q=>wrong.includes(q.n))));
+  document.querySelectorAll('[data-blk]').forEach(b=>b.onclick=()=>{const i=+b.dataset.blk;start('practice',shuf(ALL.filter(q=>q.n>(i-1)*60&&q.n<=i*60)))});
+}
+
+function start(mode,qs,variant){
+  S={mode,variant,qs:qs.map(prep),i:0,a:[],left:3600,t:null};
+  if(mode==='exam'){S.t=setInterval(()=>{S.left--;const e=$('#tm');if(e)e.textContent=fmt(S.left);if(S.left<=0)finish()},1000)}
+  render();
+}
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+
+function render(){
+  const q=S.qs[S.i],a=S.a[S.i],exam=S.mode==='exam',done=a!==undefined&&!exam;
+  const opts=q.opts.map((o,k)=>{let c='opt';if(done){if(k===q.ans)c+=' ok';else if(k===a)c+=' no'}else if(exam&&a===k)c+=' sel';
+    return `<button class="${c}" data-k="${k}" ${done?'disabled':''}><b class="k">${L[k]}</b><span>${esc(o)}</span></button>`}).join('');
+  const last=S.i===S.qs.length-1;
+  app.innerHTML=`<div class="top"><button class="btn ghost" id="quit">Шығу</button><span class="qnum">${S.variant?`Нұсқа ${S.variant} · `:''}${S.i+1} / ${S.qs.length}${S.variant?'':` · №${q.n} (Нұсқа ${Math.ceil(q.n/40)}, ${(q.n-1)%40+1}-сұрақ)`}</span>${exam?`<span class="timer" id="tm">${fmt(S.left)}</span>`:''}</div>
+  <div class="bar"><i style="width:${(S.i+(a!==undefined?1:0))/S.qs.length*100}%"></i></div>
+  <div class="card"><div class="q">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}<div class="opts">${opts}</div>
+  ${done?`<div class="exp"><b>${a===q.ans?'Дұрыс.':'Қате.'}</b> ${esc(q.exp)}</div>`:''}</div>
+  <div class="nav"><button class="btn ghost" id="prev" ${S.i?'':'disabled'}>Артқа</button>
+  <button class="btn" id="next">${last?(exam?'Аяқтау':'Нәтиже'):'Келесі'}</button></div>`;
+  $('#quit').onclick=()=>{if(S.confirmQuit||!S.a.length){home()}else{S.confirmQuit=1;$('#quit').textContent='Расымен шығу?'}};
+  $('#prev').onclick=()=>{S.i--;render()};
+  $('#next').onclick=()=>{if(last)finish();else{S.i++;render()}};
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const k=+b.dataset.k;
+    if(exam){S.a[S.i]=S.a[S.i]===k?undefined:k}else{S.a[S.i]=k;track(q,k)}
+    render()});
+}
+function track(q,k){let w=store.get('wrong',[]);w=k===q.ans?w.filter(x=>x!==q.n):(w.includes(q.n)?w:[...w,q.n]);store.set('wrong',w)}
+
+function finish(){
+  clearInterval(S.t);
+  const exam=S.mode==='exam';
+  if(exam)S.qs.forEach((q,i)=>{if(S.a[i]!==undefined)track(q,S.a[i])});
+  const n=S.qs.length,ok=S.qs.filter((q,i)=>S.a[i]===q.ans).length,pct=ok/n*100,g=grade(pct);
+  if(S.variant){const b=store.get('best',{});if(b[S.variant]===undefined||ok>b[S.variant]){b[S.variant]=ok;store.set('best',b)}}
+  const bad=S.qs.map((q,i)=>[q,i]).filter(([q,i])=>S.a[i]!==q.ans);
+  const rev=bad.map(([q,i])=>{const a=S.a[i];return `<div class="card"><div class="top"><span class="qnum">№${q.n}</span><span class="tag no">${a===undefined?'Жауап жоқ':'Қате'}</span></div>
+   <div class="q" style="font-size:1rem">${esc(q.q)}</div>${q.code?`<pre>${esc(q.code)}</pre>`:''}
+   ${a!==undefined?`<p class="stat"><span class="muted">Сіздің жауап:</span> ${esc(q.opts[a])}</p>`:''}
+   <p class="stat"><span class="muted">Дұрыс жауап:</span> <b style="color:var(--good)">${esc(q.opts[q.ans])}</b></p><div class="exp">${esc(q.exp)}</div></div>`}).join('');
+  app.innerHTML=`<h1>Нәтиже</h1><div class="card" style="margin-top:16px"><div class="score">${ok}<span class="muted" style="font-size:1.4rem"> / ${n}</span></div>
+  <p style="margin-top:8px"><b>${(ok*2.5).toFixed(1).replace('.',',')} балл</b> ${exam?`из 100 · баға <b>${g[1]}</b> (${g[2]})`:`· ${Math.round(pct)}%`}</p></div>
+  <div class="row"><button class="btn" id="again">Басты бет</button></div>
+  ${bad.length?`<h2 style="margin-top:24px">Қателер (${bad.length})</h2><div class="rev">${rev}</div>`:'<p style="margin-top:20px"><b>Барлығы дұрыс.</b></p>'}`;
+  $('#again').onclick=home;window.scrollTo(0,0);
+}
+
+fetch('questions.json').then(r=>r.json()).then(d=>{ALL=d;home()}).catch(()=>{app.innerHTML='<p>Сұрақтар жүктелмеді. Бетті қайта ашып көріңіз.</p>'});
+</script>
+
+</body>
+</html>
